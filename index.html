@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agro Brasil</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    color:#333;
+}
+
+header{
+    background:#2E7D32;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+nav{
+    background:#1B5E20;
+    display:flex;
+    justify-content:center;
+}
+
+nav a{
+    color:white;
+    padding:15px 20px;
+    text-decoration:none;
+}
+
+nav a:hover{
+    background:#388E3C;
+}
+
+.hero{
+    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    color:white;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    padding:40px 0;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+h2{
+    color:#2E7D32;
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+table th{
+    background:#2E7D32;
+    color:white;
+}
+
+footer{
+    background:#1B5E20;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+@media(max-width:700px){
+nav{
+flex-direction:column;
+}
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>Agro Brasil</h1>
+<p>Criação de Gado • Produção de Soja • Cotações Agrícolas</p>
+</header>
+
+<nav>
+<a href="#gado">Gado</a>
+<a href="#soja">Soja</a>
+<a href="#cotacoes">Cotações</a>
+</nav>
+
+<section class="hero">
+<h1>Bem-vindo ao Portal Agro Brasil</h1>
+<p>Informações sobre pecuária, agricultura e mercado agrícola.</p>
+</section>
+
+<div class="container">
+
+<div class="card" id="gado">
+<h2>🐄 Criação de Gado</h2>
+
+<p>
+A pecuária brasileira é uma das maiores do mundo.
+O manejo adequado, a genética, a nutrição e a sanidade animal
+são fundamentais para aumentar a produtividade e a rentabilidade.
+</p>
+
+<ul>
+<li>Confinamento</li>
+<li>Pastagem Rotacionada</li>
+<li>Nutrição Animal</li>
+<li>Melhoramento Genético</li>
+<li>Sanidade do Rebanho</li>
+</ul>
+
+</div>
+
+<div class="card" id="soja">
+
+<h2>🌾 Produção de Soja</h2>
+
+<p>
+A soja é uma das principais culturas do agronegócio brasileiro,
+destacando-se pela elevada produtividade e forte participação nas exportações.
+</p>
+
+<ul>
+<li>Plantio Direto</li>
+<li>Correção do Solo</li>
+<li>Controle de Pragas</li>
+<li>Adubação</li>
+<li>Colheita</li>
+</ul>
+
+</div>
+
+<div class="card" id="cotacoes">
+
+<h2>📈 Cotações Agrícolas</h2>
+
+<table>
+
+<tr>
+<th>Produto</th>
+<th>Preço</th>
+<th>Unidade</th>
+</tr>
+
+<tr>
+<td>Soja</td>
+<td>R$ --,--</td>
+<td>Saca 60kg</td>
+</tr>
+
+<tr>
+<td>Boi Gordo</td>
+<td>R$ --,--</td>
+<td>@ Arroba</td>
+</tr>
+
+<tr>
+<td>Milho</td>
+<td>R$ --,--</td>
+<td>Saca 60kg</td>
+</tr>
+
+<tr>
+<td>Café</td>
+<td>R$ --,--</td>
+<td>Saca</td>
+</tr>
+
+</table>
+
+<p style="margin-top:20px;">
+*Os valores podem ser atualizados automaticamente por uma API de mercado agrícola.
+</p>
+
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Agro Brasil | Desenvolvido para GitHub Pages</p>
+</footer>
+
+</body>
+</html>
