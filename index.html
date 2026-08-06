@@ -1,213 +1,344 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agro Brasil</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroTech Portal | Agronegócio & Cotações</title>
+  <style>
+    /* RESET E VARIÁVEIS DE DESIGN */
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #d8f3dc;
+      --highlight: #e9c46a;
+      --dark: #111827;
+      --light: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #334155;
+    }
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
-body{
-    background:#f4f4f4;
-    color:#333;
-}
+    body {
+      background-color: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-header{
-    background:#2E7D32;
-    color:white;
-    text-align:center;
-    padding:30px;
-}
+    /* NAV BAR */
+    header {
+      background-color: var(--primary);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
 
-nav{
-    background:#1B5E20;
-    display:flex;
-    justify-content:center;
-}
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
 
-nav a{
-    color:white;
-    padding:15px 20px;
-    text-decoration:none;
-}
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-nav a:hover{
-    background:#388E3C;
-}
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
 
-.hero{
-    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80");
-    background-size:cover;
-    color:white;
-    text-align:center;
-    padding:100px 20px;
-}
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
 
-.container{
-    width:90%;
-    max-width:1100px;
-    margin:auto;
-    padding:40px 0;
-}
+    .nav-links a:hover {
+      color: var(--highlight);
+    }
 
-.card{
-    background:white;
-    padding:20px;
-    margin:20px 0;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,.1);
-}
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(rgba(27, 67, 50, 0.85), rgba(45, 106, 79, 0.85)), 
+                  url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80') center/cover;
+      color: white;
+      text-align: center;
+      padding: 5rem 1rem;
+    }
 
-h2{
-    color:#2E7D32;
-    margin-bottom:15px;
-}
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
 
-table{
-    width:100%;
-    border-collapse:collapse;
-}
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+      color: var(--accent);
+    }
 
-table th, table td{
-    border:1px solid #ddd;
-    padding:10px;
-    text-align:center;
-}
+    /* CONTAINER PRINCIPAL */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
 
-table th{
-    background:#2E7D32;
-    color:white;
-}
+    .section-title {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      border-bottom: 3px solid var(--primary-light);
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
 
-footer{
-    background:#1B5E20;
-    color:white;
-    text-align:center;
-    padding:20px;
-    margin-top:40px;
-}
+    /* SEÇÃO COTAÇÕES */
+    .ticker-bar {
+      background: var(--dark);
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
 
-@media(max-width:700px){
-nav{
-flex-direction:column;
-}
-}
-</style>
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
 
+    .quote-card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border-top: 4px solid var(--primary-light);
+      text-align: center;
+    }
+
+    .quote-card h3 {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .quote-card .price {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .quote-card .unit {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* SEÇÃO CLIMA E CULTIVOS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .info-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-card ul {
+      list-style-type: none;
+    }
+
+    .info-card li {
+      margin-bottom: 0.8rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .info-card li::before {
+      content: "•";
+      color: var(--primary-light);
+      font-weight: bold;
+      font-size: 1.5rem;
+      position: absolute;
+      left: 0;
+      top: -0.2rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    /* RESPONSIVIDADE */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-<h1>Agro Brasil</h1>
-<p>Criação de Gado • Produção de Soja • Cotações Agrícolas</p>
-</header>
+  <header>
+    <nav>
+      <div class="logo">🌱 AgroCampo</div>
+      <ul class="nav-links">
+        <li><a href="#cotacoes">Cotações</a></li>
+        <li><a href="#gado">Criação de Gado</a></li>
+        <li><a href="#clima">Clima & Plantio</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<nav>
-<a href="#gado">Gado</a>
-<a href="#soja">Soja</a>
-<a href="#cotacoes">Cotações</a>
-</nav>
+  <section class="hero">
+    <h1>Informação e Inteligência no Agronegócio</h1>
+    <p>Acompanhe cotações atualizadas, boas práticas de manejo bovino e condições climáticas ideais para a sua lavoura.</p>
+  </section>
 
-<section class="hero">
-<h1>Bem-vindo ao Portal Agro Brasil</h1>
-<p>Informações sobre pecuária, agricultura e mercado agrícola.</p>
-</section>
+  <div class="container">
 
-<div class="container">
+    <section id="cotacoes">
+      <div class="ticker-bar">
+        <span><strong>Mercado Agrícola</strong> — Referência Cepea/Esalq & B3</span>
+        <span style="color: var(--highlight);">Atualizado: Agosto/2026</span>
+      </div>
 
-<div class="card" id="gado">
-<h2>🐄 Criação de Gado</h2>
+      <h2 class="section-title">Cotações Agrícolas Atuais</h2>
 
-<p>
-A pecuária brasileira é uma das maiores do mundo.
-O manejo adequado, a genética, a nutrição e a sanidade animal
-são fundamentais para aumentar a produtividade e a rentabilidade.
-</p>
+      <div class="quotes-grid">
+        <div class="quote-card">
+          <h3>Soja</h3>
+          <div class="price">R$ 144,91</div>
+          <div class="unit">Saca 60kg (Paranaguá/PR)</div>
+        </div>
 
-<ul>
-<li>Confinamento</li>
-<li>Pastagem Rotacionada</li>
-<li>Nutrição Animal</li>
-<li>Melhoramento Genético</li>
-<li>Sanidade do Rebanho</li>
-</ul>
+        <div class="quote-card">
+          <h3>Boi Gordo</h3>
+          <div class="price">R$ 348,25</div>
+          <div class="unit">Arroba (@) (São Paulo)</div>
+        </div>
 
-</div>
+        <div class="quote-card">
+          <h3>Milho</h3>
+          <div class="price">R$ 64,87</div>
+          <div class="unit">Saca 60kg (Campinas/SP)</div>
+        </div>
 
-<div class="card" id="soja">
+        <div class="quote-card">
+          <h3>Café Arábica</h3>
+          <div class="price">R$ 1.706,75</div>
+          <div class="unit">Saca 60kg (São Paulo)</div>
+        </div>
 
-<h2>🌾 Produção de Soja</h2>
+        <div class="quote-card">
+          <h3>Bezerro</h3>
+          <div class="price">R$ 3.364,48</div>
+          <div class="unit">Cabeça (MS)</div>
+        </div>
+      </div>
+    </section>
 
-<p>
-A soja é uma das principais culturas do agronegócio brasileiro,
-destacando-se pela elevada produtividade e forte participação nas exportações.
-</p>
+    <section id="gado">
+      <h2 class="section-title">Criação de Gado (Pecuária Eficiente)</h2>
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>🐂 Sistemas de Manejo</h3>
+          <ul>
+            <li><strong>Pecuária Extensiva:</strong> Menor custo inicial, baseada no pastejo direto. Exige gestão eficiente de pastagem rotacionada.</li>
+            <li><strong>Intensiva / Confinamento:</strong> Terminação rápida de bovinos de corte com nutrição balanceada e ganho de peso acelerado.</li>
+            <li><strong>Semi-intensivo:</strong> Suplementação no cocho durante os períodos de seca para manter o ganho de peso constante.</li>
+          </ul>
+        </div>
 
-<ul>
-<li>Plantio Direto</li>
-<li>Correção do Solo</li>
-<li>Controle de Pragas</li>
-<li>Adubação</li>
-<li>Colheita</li>
-</ul>
+        <div class="info-card">
+          <h3>🌾 Nutrição e Pastagem</h3>
+          <ul>
+            <li><strong>Gramíneas comuns:</strong> Brachiaria (Marandu, Brizantha) e Panicum maximum (Mombaça, Zuri).</li>
+            <li><strong>Sal Mineral e Suplementação:</strong> Indispensável para suprir carências do solo e manter a saúde reprodutiva e ganho diário de peso (GPD).</li>
+            <li><strong>Bem-Estar Animal:</strong> Acesso à água limpa, sombreamento adequado e rotinas de vacinação em dia.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-</div>
+    <section id="clima">
+      <h2 class="section-title">Clima Propício para Plantações</h2>
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>🌱 Soja e Milho</h3>
+          <ul>
+            <li><strong>Temperatura Ideal:</strong> Entre 20°C e 30°C. Temperaturas abaixo de 10°C paralisam o crescimento.</li>
+            <li><strong>Pluviometria (Chuva):</strong> Necessitam de 450mm a 800mm bem distribuídos durante o ciclo vegetal.</li>
+            <li><strong>Solo:</strong> Solos bem drenados, ricos em matéria orgânica e pH ajustado (correção de acidez via calagem).</li>
+          </ul>
+        </div>
 
-<div class="card" id="cotacoes">
+        <div class="info-card">
+          <h3>☕ Café e Algodão</h3>
+          <ul>
+            <li><strong>Café Arábica:</strong> Climas amenos (18°C a 23°C) em altitudes elevadas. Sensível a geadas fortes.</li>
+            <li><strong>Algodão:</strong> Exige clima quente (acima de 25°C) e estação seca bem definida no período da colheita.</li>
+            <li><strong>Irrigação:</strong> O uso de gotejamento ou pivô central maximiza o rendimento em anos de secas atípicas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-<h2>📈 Cotações Agrícolas</h2>
+  </div>
 
-<table>
-
-<tr>
-<th>Produto</th>
-<th>Preço</th>
-<th>Unidade</th>
-</tr>
-
-<tr>
-<td>Soja</td>
-<td>R$ --,--</td>
-<td>Saca 60kg</td>
-</tr>
-
-<tr>
-<td>Boi Gordo</td>
-<td>R$ --,--</td>
-<td>@ Arroba</td>
-</tr>
-
-<tr>
-<td>Milho</td>
-<td>R$ --,--</td>
-<td>Saca 60kg</td>
-</tr>
-
-<tr>
-<td>Café</td>
-<td>R$ --,--</td>
-<td>Saca</td>
-</tr>
-
-</table>
-
-<p style="margin-top:20px;">
-*Os valores podem ser atualizados automaticamente por uma API de mercado agrícola.
-</p>
-
-</div>
-
-</div>
-
-<footer>
-<p>© 2026 Agro Brasil | Desenvolvido para GitHub Pages</p>
-</footer>
+  <footer>
+    <p>&copy; 2026 Portal AgroTech. Criado para publicação no GitHub Pages.</p>
+  </footer>
 
 </body>
-</html>
+</
